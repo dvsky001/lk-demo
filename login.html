@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="robots" content="noindex">
+  <title>Вход — Import Market · версия 1.2</title>
+  <link rel="stylesheet" href="notes.css?v=1.2">
+  <link rel="stylesheet" href="tracking.css?v=1.2">
+  <link rel="stylesheet" href="cabinet.css?v=1.2">
+  <link rel="stylesheet" href="v12.css?v=1.2">
+</head>
+<body class="view-cabinet cabinet-demo">
+  <div class="app tracking-app cabinet-app v12-two" id="app">
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <div class="sidebar-title-wrap">
+          <a class="brand-link" href="https://importmarket.space/">Import Market</a>
+          <h1>Личный кабинет</h1>
+        </div>
+      </header>
+      <nav class="folder-list" aria-label="Меню">
+        <a class="folder-item" href="index.html"><span class="folder-icon">👤</span><span>Личный кабинет</span></a>
+        <a class="folder-item" href="https://importmarket.space/notes/tracking/"><span class="folder-icon">🇨🇳</span><span>Отследить трек по Китаю</span></a>
+        <a class="folder-item" href="https://importmarket.space/notes/calculators.html"><span class="folder-icon">🧮</span><span>Калькулятор</span></a>
+        <a class="folder-item" href="address.html"><span class="folder-icon">🏷</span><span>Адрес склада и маркировка</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <nav class="legal-links" aria-label="Юридическая информация">
+          <a href="https://importmarket.space/privacy.html">Конфиденциальность</a>
+          <a href="https://importmarket.space/consent.html">Согласие</a>
+          <a href="https://importmarket.space/legal.html">Соглашение</a>
+          <a href="https://importmarket.space/cookies.html">Cookie</a>
+          <a href="https://importmarket.space/operator.html">Оператор</a>
+        </nav>
+        <a class="sidebar-login-btn" href="login.html" id="sidebarLoginBtn" aria-label="Войти" aria-current="page">
+          <span class="sidebar-login-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v1.5h15V19c0-2.8-3.3-5-7.5-5Z"/></svg></span>
+          <span id="sidebarLoginText">Войти</span>
+        </a>
+        <p class="app-version v12-version">демо · версия 1.2</p>
+      </div>
+    </aside>
+
+    <main class="editor-panel">
+      <div class="auth-wrap">
+        <div class="auth-tabs" role="tablist" aria-label="Вход или регистрация">
+          <button type="button" role="tab" class="auth-tab is-active" id="tabLogin" aria-selected="true" aria-controls="paneLogin">Вход</button>
+          <button type="button" role="tab" class="auth-tab" id="tabReg" aria-selected="false" aria-controls="paneReg">Регистрация</button>
+        </div>
+
+        <form class="addr-block auth-pane" id="paneLogin" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+          <label class="auth-field">Телефон или email
+            <input class="v12-input" id="loginId" type="text" autocomplete="username" inputmode="email" required>
+          </label>
+          <label class="auth-field">Пароль
+            <input class="v12-input" id="loginPass" type="password" autocomplete="current-password" required>
+          </label>
+          <p class="auth-error" id="loginErr" hidden></p>
+          <button class="settings-btn primary auth-submit" type="submit">Войти</button>
+          <button class="auth-link" type="button" id="forgotBtn">Забыли пароль?</button>
+          <p class="auth-note" id="forgotNote" hidden>Ссылка для сброса придёт на телефон или email.</p>
+        </form>
+
+        <form class="addr-block auth-pane" id="paneReg" role="tabpanel" aria-labelledby="tabReg" hidden novalidate>
+          <label class="auth-field">Имя
+            <input class="v12-input" id="regName" type="text" autocomplete="name" required>
+          </label>
+          <label class="auth-field">Телефон
+            <input class="v12-input" id="regPhone" type="tel" autocomplete="tel" placeholder="+7" required>
+          </label>
+          <label class="auth-field">Email
+            <input class="v12-input" id="regEmail" type="email" autocomplete="email" required>
+          </label>
+          <label class="auth-field">Пароль
+            <input class="v12-input" id="regPass" type="password" autocomplete="new-password" minlength="6" required>
+          </label>
+          <label class="auth-check">
+            <input type="checkbox" id="regAgree" required>
+            <span>Согласен с <a href="https://importmarket.space/privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> и <a href="https://importmarket.space/consent.html" target="_blank" rel="noopener">обработкой данных</a></span>
+          </label>
+          <p class="auth-error" id="regErr" hidden></p>
+          <button class="settings-btn primary auth-submit" type="submit">Зарегистрироваться</button>
+        </form>
+
+        <section class="addr-block auth-pane auth-done" id="paneDone" hidden>
+          <h3>Ваш код клиента</h3>
+          <div class="addr-code" id="doneCode">1000-000</div>
+          <a class="settings-btn primary auth-submit" href="address.html">Адрес склада и маркировка</a>
+          <a class="auth-link" href="index.html">В личный кабинет</a>
+        </section>
+
+        <p class="auth-demo">демо · версия 1.2</p>
+      </div>
+    </main>
+  </div>
+  <script src="auth-demo.js?v=1.2"></script>
+  <script src="login.js?v=1.2"></script>
+</body>
+</html>

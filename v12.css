@@ -1,9 +1,5 @@
 /* v1.2: минимальные правки поверх стилей v1 */
 .v12-version { margin: 8px 10px 0; font-size: 10px; color: var(--text-secondary); }
-body.is-logged-out #clientArrivals,
-body.is-logged-out #clientDocs,
-body.is-logged-out #listPanel .sfh-pill-list { display: none !important; }
-body.is-logged-out .cabinet-header::after { content: "Войдите по маркировке, чтобы увидеть свои приходы."; display: block; color: var(--text-secondary); margin-top: 8px; }
 /* мобильный: меню сверху, колонки друг под другом (в v1 сайдбар уезжал за экран) */
 @media (max-width: 900px) {
   .cabinet-demo .cabinet-app.app, .tracking-app.app.v12-two { grid-template-columns: 1fr !important; }
@@ -219,3 +215,29 @@ body { font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; 
 @media (min-width: 721px) {
   .tracking-app.app { background: linear-gradient(to right, var(--sidebar-bg) 148px, var(--panel-bg, #fff) 148px); }
 }
+
+/* страница входа */
+.auth-wrap { max-width: 400px; margin: 0 auto; padding: var(--s6) var(--s5); }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1); padding: var(--s1); border-radius: var(--r); background: var(--fill); }
+.auth-tab { height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--text-secondary); font-size: 14px; font-weight: 600; cursor: pointer; }
+.auth-tab.is-active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.auth-pane { display: flex; flex-direction: column; gap: var(--s3); }
+.auth-pane[hidden] { display: none; }
+.auth-field { display: flex; flex-direction: column; gap: var(--s1); font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.auth-check { display: grid; grid-template-columns: 16px 1fr; gap: var(--s2); align-items: start; font-size: 12px; line-height: 1.4; color: var(--text-secondary); }
+.auth-check input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: #1c1c1e; }
+.auth-check a { color: #007aff; text-decoration: none; }
+.auth-submit { width: 100%; margin-top: var(--s1); }
+.settings-btn.primary { background: var(--accent); color: #1c1c1e; }
+.settings-btn.primary:hover { filter: brightness(.96); background: var(--accent); }
+.auth-link { align-self: center; border: 0; background: none; padding: 0; color: #007aff; font-size: 14px; cursor: pointer; text-decoration: none; }
+.auth-error { margin: 0; font-size: 12px; color: #c62828; }
+.auth-note { margin: 0; font-size: 12px; color: var(--text-secondary); text-align: center; }
+.auth-done { align-items: stretch; text-align: center; }
+.auth-done h3 { margin: 0; }
+.auth-demo { margin: var(--s4) 0 0; text-align: center; font-size: 12px; color: var(--text-secondary); }
+.tracking-app .sidebar-login-btn[aria-current="page"] { outline: 2px solid var(--accent); }
+@media (max-width: 720px) { .auth-wrap { padding: var(--s5) var(--s4); max-width: none; } }
+.auth-tabs[hidden] { display: none; }
+.v12-input::placeholder { color: var(--text-secondary); opacity: .7; }
+@media (max-width: 720px) { .auth-demo { display: none; } }
