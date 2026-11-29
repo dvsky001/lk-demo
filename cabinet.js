@@ -170,12 +170,6 @@
       URL.revokeObjectURL(a.href);
     });
 
-    document.getElementById("sidebarLoginBtn")?.addEventListener("click", (e) => {
-      e.preventDefault();
-      const out = document.body.classList.toggle("is-logged-out");
-      const t = document.getElementById("sidebarLoginText");
-      if (t) t.textContent = out ? "Войти" : "Выйти";
-    });
 
     document.getElementById("waybillShotBtn")?.addEventListener("click", () => {
       document.getElementById("waybillFile")?.click();
