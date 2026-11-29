@@ -241,3 +241,7 @@ body { font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; 
 .auth-tabs[hidden] { display: none; }
 .v12-input::placeholder { color: var(--text-secondary); opacity: .7; }
 @media (max-width: 720px) { .auth-demo { display: none; } }
+.auth-wrap { width: 100%; box-sizing: border-box; }
+.auth-field .v12-input { margin: 0; }
+.auth-pane > .auth-field + .auth-field { margin-top: 0; }
+.auth-pane label { margin: 0; }
