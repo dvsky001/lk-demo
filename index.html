@@ -1,24 +1,167 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="robots" content="noindex">
-<title>ИМПОРТ МАРКЕТ — личный кабинет (демо)</title>
-<link rel="stylesheet" href="style.css?v=2.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="robots" content="noindex">
+  <title>Личный кабинет — Import Market · версия 1.2</title>
+  <link rel="stylesheet" href="notes.css?v=1.2">
+  <link rel="stylesheet" href="tracking.css?v=1.2">
+  <link rel="stylesheet" href="cabinet.css?v=1.2">
+  <link rel="stylesheet" href="v12.css?v=1.2">
 </head>
-<body>
-<div class="demo-bar">ДЕМО · данные выдуманы · ничего не отправляется</div>
-<header class="top" id="top"><button class="back" id="back" aria-label="Назад" hidden>‹</button><h1 id="title">Мои грузы</h1><span class="code" id="code"></span></header>
-<main id="view"></main>
-<nav class="tabs" id="tabs">
-  <a href="#home" data-tab="home"><i>📦</i>Грузы</a>
-  <a href="#warehouse" data-tab="warehouse"><i>🏬</i>Склад</a>
-  <a href="#docs" data-tab="docs"><i>📄</i>Документы</a>
-  <a href="#help" data-tab="help"><i>❓</i>Помощь</a>
-</nav>
-<script src="data.js?v=2.0"></script>
-<script src="app.js?v=2.0"></script>
+<body class="view-cabinet cabinet-demo">
+  <div class="app tracking-app view-cabinet cabinet-app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <div class="sidebar-title-wrap">
+          <a class="brand-link" href="https://importmarket.space/" title="Import Market">Import Market</a>
+          <h1>Личный кабинет</h1>
+        </div>
+      </header>
+
+      <nav class="folder-list" aria-label="Меню">
+        <span class="folder-item active" aria-current="page">
+          <span class="folder-icon">👤</span>
+          <span>Личный кабинет</span>
+        </span>
+        <a class="folder-item" href="https://importmarket.space/notes/tracking/">
+          <span class="folder-icon">🇨🇳</span>
+          <span>Отследить трек по Китаю</span>
+        </a>
+        <a class="folder-item" href="https://importmarket.space/notes/calculators.html">
+          <span class="folder-icon">🧮</span>
+          <span>Калькулятор</span>
+        </a>
+        <a class="folder-item" href="address.html">
+          <span class="folder-icon">🏷</span>
+          <span>Адрес склада и маркировка</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer" id="sidebarFooter">
+        <nav class="legal-links" aria-label="Юридическая информация">
+          <a href="https://importmarket.space/privacy.html">Конфиденциальность</a>
+          <a href="https://importmarket.space/consent.html">Согласие</a>
+          <a href="https://importmarket.space/legal.html">Соглашение</a>
+          <a href="https://importmarket.space/cookies.html">Cookie</a>
+          <a href="https://importmarket.space/operator.html">Оператор</a>
+        </nav>
+        <a class="sidebar-login-btn" href="#logout" id="sidebarLoginBtn" aria-label="Войти или выйти">
+          <span class="sidebar-login-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.2 0-7.5 2.2-7.5 5v1.5h15V19c0-2.8-3.3-5-7.5-5Z"/></svg>
+          </span>
+          <span id="sidebarLoginText">Выйти</span>
+        </a>
+        <p class="app-version v12-version">демо · версия 1.2</p>
+      </div>
+    </aside>
+
+    <!-- Left: Поставки -->
+    <section class="list-panel postavki-panel" id="listPanel" aria-label="Поставки">
+      <header class="list-header">
+        <div>
+          <h2>Поставки</h2>
+        </div>
+      </header>
+
+      <nav class="postavki-links" aria-label="Типы поставок">
+        <a class="postavki-link" href="#ktk">КТК <span aria-hidden="true">&gt;</span></a>
+        <a class="postavki-link" href="#parcels">ПОСЫЛКИ <span aria-hidden="true">&gt;</span></a>
+      </nav>
+
+      <label class="postavki-select-wrap" for="furaSelect">
+        <span class="visually-hidden">ФУРА</span>
+        <select class="postavki-select" id="furaSelect" aria-label="ФУРА">
+          <option value="fura" selected>ФУРА</option>
+          <option value="fura-a">ФУРА A</option>
+          <option value="fura-b">ФУРА B</option>
+        </select>
+      </label>
+
+      <div class="postavki-legend" aria-label="Статусы поставок">
+        <span><i class="legend-box is-china"></i> В Китае</span>
+        <span><i class="legend-box is-load"></i> Погрузка</span>
+        <span><i class="legend-box is-transit"></i> В пути</span>
+        <span><i class="legend-box is-rf"></i> склад РФ</span>
+      </div>
+
+      <div class="sfh-pill-list" id="sfhPillList" role="list"></div>
+    </section>
+
+    <main class="editor-panel" id="editorPanel">
+      <div class="tracking-workspace cabinet-workspace" id="trackingWorkspace">
+        <div class="tools-column">
+          <header class="tracking-header cabinet-header">
+            <div class="context-chip has-trip" id="contextChip">СФХ 41</div>
+            <div class="cabinet-title-row">
+              <h2 id="arrivalsTitle">Приходы на складе</h2>
+              
+            </div>
+          </header>
+
+          <section class="arrivals-block" id="clientArrivals" aria-labelledby="arrivalsTitle">
+            <div class="tracking-response is-ok arrivals-summary" id="markingResponse" role="status">
+              <div class="tracking-response-text"></div>
+            </div>
+            <div class="marking-toolbar">
+              <button class="guide-link" type="button" id="markingReloadBtn">Обновить</button>
+              <button class="settings-btn tracking-export-btn" type="button" id="markingExportBtn">Выгрузить CSV</button>
+            </div>
+            <div class="marking-grid" id="markingGrid"></div>
+          </section>
+        </div>
+
+        <aside class="docs-column" id="clientDocs" aria-label="Документы">
+          <header class="docs-column__head">
+            <h2>Документы</h2>
+          </header>
+
+          <section class="docs-block">
+            <h3>Фото накладной</h3>
+            <div class="doc-slot">
+              <div class="doc-thumb" id="waybillThumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+              </div>
+              <button class="settings-btn" type="button" id="waybillShotBtn">Снимок / файл</button>
+              <input class="visually-hidden" id="waybillFile" type="file" accept="image/*,.pdf">
+              <p class="doc-file-name" id="waybillFileName" hidden></p>
+            </div>
+          </section>
+
+          <section class="docs-block">
+            <h3>Описи</h3>
+            <div class="doc-slots" id="inventorySlots">
+              <button class="doc-thumb-btn" type="button" data-opis-slot="1" aria-label="Опись 1">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                <span class="doc-thumb-label">Опись 1</span>
+              </button>
+              <button class="doc-thumb-btn" type="button" data-opis-slot="2" aria-label="Опись 2">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                <span class="doc-thumb-label">Опись 2</span>
+              </button>
+              <button class="doc-thumb-btn" type="button" data-opis-slot="3" aria-label="Опись 3">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                <span class="doc-thumb-label">Опись 3</span>
+              </button>
+            </div>
+            <input class="visually-hidden" id="inventoryFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.jpg,.jpeg,.png,.heic">
+            <ul class="doc-uploaded-list" id="inventoryUploaded"></ul>
+          </section>
+
+          <section class="docs-block">
+            <h3>Счета и закрывающие</h3>
+            <div class="docs-invoice-list" id="invoiceList">
+              <a class="invoice-item" href="#invoice">Счёт <span aria-hidden="true">&gt;</span></a>
+              <a class="invoice-item" href="#closing">Закрывающие <span aria-hidden="true">&gt;</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="cabinet.js?v=2.1"></script>
 </body>
 </html>
